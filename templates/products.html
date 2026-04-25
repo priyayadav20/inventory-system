@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+
+{% block content %}
+    {% if status %}
+        <div class="status-banner status">{{ status }}</div>
+    {% endif %}
+
+    {% if error %}
+        <div class="status-banner error">{{ error }}</div>
+    {% endif %}
+
+    <div class="page-header">
+        <h2>Products</h2>
+        <a href="{{ url_for('add_product') }}" class="btn">+ Add Product</a>
+    </div>
+
+    <div class="products-container">
+        {% for p in products %}
+            {% if not p.is_deleted %}
+                <div class="product-card">
+                    <div class="card-accent"></div>
+                    <div class="card-body">
+                        <h3>
+                            <a href="{{ url_for('product_detail', product_id=p.ID) }}">
+                                {{ p.name }}
+                            </a>
+                        </h3>
+                        <div class="card-meta">
+                            <p><strong>Category</strong> {{ p.category }}</p>
+                            <p><strong>Price</strong> ₹{{ p.price }}</p>
+                            <p><strong>Quantity</strong> {{ p.quantity }}</p>
+                        </div>
+                        <div class="card-actions">
+                            <a href="{{ url_for('update_product', product_id=p.ID) }}" class="btn">Edit</a>
+                            <a href="{{ url_for('delete_product', product_id=p.ID) }}" class="btn btn-danger">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+{% endblock %}
